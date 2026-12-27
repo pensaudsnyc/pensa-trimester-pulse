@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PENSA Trimester Pulse</title>
+<meta name="claude:search" content="An anonymous trimester evaluation questionnaire for PENSA UDS-Nyankpala Campus. Members rate their experience section by section, review answers and submit. Preview version that does not send answers.">
+<style>
+:root{color-scheme:light;--bg:#fbf8f1;--card:#fff;--ink:#17261d;--mute:#56655b;--green:#175c3a;--on:#fff;--orange:#e9791f;--line:#d9ded5;--err:#a32a1d}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1a14;--card:#18261d;--ink:#eef3ec;--mute:#a9b8ad;--green:#6fce9c;--on:#0d2317;--line:#304236;--err:#ff9d8f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1a14;--card:#18261d;--ink:#eef3ec;--mute:#a9b8ad;--green:#6fce9c;--on:#0d2317;--line:#304236;--err:#ff9d8f}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:36rem;margin:auto;padding:24px 18px 48px}
+h1{font-size:2.6rem;line-height:1.05;color:var(--green);margin:32px 0 8px}h2{color:var(--green);margin:20px 0}
+.pulse{width:100%;height:56px;stroke:var(--orange);stroke-width:3;fill:none}
+progress{width:100%;height:8px;accent-color:var(--orange)}
+fieldset{border:0;padding:0;margin:0 0 28px}legend,label.q{font-weight:650;display:block;margin-bottom:8px;padding:0}
+.opt{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:6px 0}
+.opt:has(:checked){border:2px solid var(--green);padding:11px}
+input[type=radio]{accent-color:var(--green);width:20px;height:20px}
+textarea,select{width:100%;font:inherit;padding:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:650;padding:13px 24px;border-radius:10px;border:2px solid var(--green);background:var(--green);color:var(--on);cursor:pointer}
+button.alt{background:none;color:var(--green)}:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.row{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.mute{color:var(--mute);font-size:.9rem}.err{color:var(--err);font-weight:650}
+dt{font-weight:650;margin-top:12px}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head><body><main id="app" aria-live="polite"></main>
+<script>
+// Questionnaire is data: edit here. Types: rate, select, text, yes. "if" = [questionId, answer]
+const R=["Very poor","Poor","Fair","Good","Excellent"],NA="Not applicable";
+const P="Prefer not to say";
+const S=[
+["About you",[
+{id:"level",q:"Your level",t:"select",o:["100","200","300","400",P]},
+{id:"prog",q:"Your programme",t:"text",max:250}]],
+["Your trimester",[
+{id:"overall",q:"How was your PENSA experience this trimester?",t:"rate",req:1},
+{id:"memory",q:"What is your best memory from this trimester?",t:"text"},
+{id:"challenge",q:"What was your biggest challenge?",t:"text"}]],
+["Spiritual growth",[
+{id:"growth",q:"Support for your spiritual growth",t:"rate",req:1},
+{id:"bible",q:"Bible study",t:"rate"},{id:"prayer",q:"Prayer support",t:"rate"}]],
+["Fellowship and services",[
+{id:"sunday",q:"Sunday services",t:"rate"},{id:"worship",q:"Worship",t:"rate"},{id:"outreach",q:"Retreats and outreach",t:"rate"}]],
+["Leadership and communication",[
+{id:"comms",q:"Clear and timely communication",t:"rate"},{id:"welcome",q:"Feeling welcomed",t:"rate"},{id:"heard",q:"Concerns being heard",t:"rate"}]],
+["Your department",[
+{id:"indept",q:"Did you serve in a department?",t:"yes",o:["Yes","No","Not sure"]},
+{id:"coord",q:"How well was your department coordinated?",t:"rate",if:["indept","Yes"]},
+{id:"deptx",q:"What should your department improve?",t:"text",if:["indept","Yes"]}]],
+["Your recommendations",[
+{id:"well",q:"What went well?",t:"text"},{id:"change",q:"What should we start, stop or change?",t:"text"},{id:"else",q:"Anything else?",t:"text"}]]];
+const API_URL="https://script.google.com/macros/s/AKfycbw5Y8dKbdXhmBAuPAp3TUi2J2HytO25_HVMLUrzAIhsyUqdMh0gj5OHa_scYoMYvqhO/exec"; // paste the Apps Script web app URL here once the backend exists
+const app=document.getElementById("app"),A={};let step=-1,key=Math.random().toString(36).slice(2)+Date.now();
+const show=q=>!q.if||A[q.if[0]]===q.if[1];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const pulse='<svg class="pulse" viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30H95l12-16 14 36 16-46 14 34 9-8H300"/></svg>';
+const btn=(a,b)=>`<div class="row"><button type="button" class="alt" data-go="back">Back</button><button type="button" data-go="${a}">${b}</button></div>`;
+function field(q){
+ const v=A[q.id]||"",n=q.q+(q.req?" (required)":"");
+ if(q.t==="text")return `<fieldset><label class="q" for="${q.id}">${n}</label><textarea id="${q.id}" name="${q.id}" rows="3" maxlength="${q.max||2000}">${esc(v)}</textarea></fieldset>`;
+ if(q.t==="select")return `<fieldset><label class="q" for="${q.id}">${n}</label><select id="${q.id}" name="${q.id}"><option value="">Choose (optional)</option>${q.o.map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("")}</select></fieldset>`;
+ const o=q.o||[...R,NA];
+ return `<fieldset><legend>${n}</legend>${o.map((x,i)=>`<label class="opt"><input type="radio" name="${q.id}" value="${x}" ${v===x?"checked":""}>${q.t==="rate"&&i<5?i+1+". ":""}${x}</label>`).join("")}</fieldset>`;
+}
+function render(msg=""){
+ if(step<0)app.innerHTML=`${pulse}<h1>PENSA Trimester Pulse</h1><p><strong>Your voice. Your experience. Our growth.</strong></p><p>Tell PENSA UDS-Nyankpala how this trimester went. It takes about 5 to 8 minutes.</p><p class="mute">We don’t ask for your name, phone number or student ID. Written answers or small groups could still identify you, so leave out names and personal details.</p>${API_URL?"":'<p class="mute">Preview: nothing you enter is sent or saved.</p>'}<button type="button" data-go="next">Start</button>`;
+ else if(step<S.length)app.innerHTML=`<p class="mute">Section ${step+1} of ${S.length}</p><progress max="${S.length}" value="${step+1}"></progress><h2 tabindex="-1">${S[step][0]}</h2>${S[step][1].filter(show).map(field).join("")}<p class="err" role="alert">${msg}</p>${btn("next","Continue")}`;
+ else app.innerHTML=`<h2 tabindex="-1">Check your answers</h2><dl>${S.flatMap(s=>s[1]).filter(q=>show(q)&&A[q.id]).map(q=>`<dt>${q.q}</dt><dd>${esc(A[q.id])}</dd>`).join("")}</dl><p class="err" role="alert">${msg}</p>${btn("send","Submit feedback")}`;
+}
+app.addEventListener("input",e=>{const t=e.target;A[t.name]=t.value;if(t.name==="indept"){render();app.querySelector('[name=indept]:checked').focus()}});
+app.addEventListener("click",async e=>{
+ const b=e.target.closest("[data-go]");if(!b)return;const g=b.dataset.go;
+ if(g==="send"){
+  if(API_URL){b.disabled=true;try{
+   const answers=S.flatMap(s=>s[1]).filter(q=>show(q)&&A[q.id]).map(q=>({questionId:q.id,value:A[q.id]}));
+   const r=await(await fetch(API_URL,{method:"POST",body:JSON.stringify({campaignId:"tri-2026-1",questionnaireVersion:1,idempotencyKey:key,answers})})).json();
+   if(!r.ok)throw 0;
+  }catch(x){return render("We couldn’t confirm your submission. Check your connection and try again.")}}
+  app.innerHTML=pulse+`<h2>${API_URL?"Feedback submitted. Thank you.":"End of preview"}</h2><p>${API_URL?"Your response was submitted anonymously.":"No answers were sent or saved."}</p>`;step=-1;for(const k in A)delete A[k];return;
+ }
+ if(g==="next"&&step>=0&&S[step][1].some(q=>q.req&&show(q)&&!A[q.id]))return render("Answer the required questions to continue.");
+ step+=g==="back"?-1:1;render();scrollTo(0,0);app.querySelector("h2")?.focus();
+});
+addEventListener("beforeunload",e=>{if(Object.keys(A).length)e.preventDefault()});
+render();
+</script></body></html>
