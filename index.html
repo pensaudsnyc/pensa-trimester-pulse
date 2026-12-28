@@ -49,7 +49,7 @@ const S=[
 {id:"deptx",q:"What should your department improve?",t:"text",if:["indept","Yes"]}]],
 ["Your recommendations",[
 {id:"well",q:"What went well?",t:"text"},{id:"change",q:"What should we start, stop or change?",t:"text"},{id:"else",q:"Anything else?",t:"text"}]]];
-const API_URL="https://script.google.com/macros/s/AKfycbxov0MDpGVlSOjX6zhLSJFsykAtsltPiOPpVNsUxlPqPzDHojc5DMu0yD3yFSqb7TsO/exec"; // paste the Apps Script web app URL here once the backend exists
+const API_URL=""; // paste the Apps Script web app URL here once the backend exists
 const app=document.getElementById("app"),A={};let step=-1,key=Math.random().toString(36).slice(2)+Date.now();
 const show=q=>!q.if||A[q.if[0]]===q.if[1];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -74,8 +74,8 @@ app.addEventListener("click",async e=>{
   if(API_URL){b.disabled=true;try{
    const answers=S.flatMap(s=>s[1]).filter(q=>show(q)&&A[q.id]).map(q=>({questionId:q.id,value:A[q.id]}));
    const r=await(await fetch(API_URL,{method:"POST",body:JSON.stringify({campaignId:"tri-2026-1",questionnaireVersion:1,idempotencyKey:key,answers})})).json();
-   if(!r.ok)throw 0;
-  }catch(x){return render("We couldn’t confirm your submission. Check your connection and try again.")}}
+   if(!r.ok)throw r.message;
+  }catch(x){return render(typeof x==="string"?x:"Could not reach the server.")}}
   app.innerHTML=pulse+`<h2>${API_URL?"Feedback submitted. Thank you.":"End of preview"}</h2><p>${API_URL?"Your response was submitted anonymously.":"No answers were sent or saved."}</p>`;step=-1;for(const k in A)delete A[k];return;
  }
  if(g==="next"&&step>=0&&S[step][1].some(q=>q.req&&show(q)&&!A[q.id]))return render("Answer the required questions to continue.");
