@@ -4,26 +4,55 @@
 <title>PENSA Trimester Pulse</title>
 <meta name="claude:search" content="An anonymous trimester evaluation questionnaire for PENSA UDS-Nyankpala Campus. Members rate their experience section by section, review answers and submit. Preview version that does not send answers.">
 <style>
-:root{color-scheme:light;--bg:#fbf8f1;--card:#fff;--ink:#17261d;--mute:#56655b;--green:#175c3a;--on:#fff;--orange:#e9791f;--line:#d9ded5;--err:#a32a1d}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1a14;--card:#18261d;--ink:#eef3ec;--mute:#a9b8ad;--green:#6fce9c;--on:#0d2317;--line:#304236;--err:#ff9d8f}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1a14;--card:#18261d;--ink:#eef3ec;--mute:#a9b8ad;--green:#6fce9c;--on:#0d2317;--line:#304236;--err:#ff9d8f}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
-main{max-width:36rem;margin:auto;padding:24px 18px 48px}
-h1{font-size:2.6rem;line-height:1.05;color:var(--green);margin:32px 0 8px}h2{color:var(--green);margin:20px 0}
-.pulse{width:100%;height:56px;stroke:var(--orange);stroke-width:3;fill:none}
-progress{width:100%;height:8px;accent-color:var(--orange)}
-fieldset{border:0;padding:0;margin:0 0 28px}legend,label.q{font-weight:650;display:block;margin-bottom:8px;padding:0}
-.opt{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:6px 0}
-.opt:has(:checked){border:2px solid var(--green);padding:11px}
-input[type=radio]{accent-color:var(--green);width:20px;height:20px}
-textarea,select{width:100%;font:inherit;padding:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px}
-button{font:inherit;font-weight:650;padding:13px 24px;border-radius:10px;border:2px solid var(--green);background:var(--green);color:var(--on);cursor:pointer}
-button.alt{background:none;color:var(--green)}:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.row{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
-.mute{color:var(--mute);font-size:.9rem}.err{color:var(--err);font-weight:650}
-dt{font-weight:650;margin-top:12px}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-</style></head><body><main id="app" aria-live="polite"></main>
+:root{color-scheme:light;--bg:#f5f5ef;--surface:#fff;--ink:#17261d;--muted:#647268;--green:#124b32;--green2:#1b6845;--orange:#f29a43;--line:#e1e7df;--soft:#edf3ee;--danger:#a32a1d;--shadow:0 14px 40px rgba(18,50,31,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#e7efe6 0,transparent 36%),var(--bg);color:var(--ink);font:16px/1.6 'Figtree',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(100% - 32px,760px);margin:0 auto;padding:28px 0 64px}
+.pulse{width:100%;height:48px;stroke:var(--orange);stroke-width:3;fill:none;display:block}
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,#103d2a 0%,#17613e 100%);color:#fff;border-radius:28px;padding:30px clamp(22px,5vw,42px);margin:0 0 24px;box-shadow:0 18px 45px rgba(16,61,42,.18)}
+header:after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-95px;top:-115px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025);pointer-events:none}
+header .eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#f7bd83}
+header h1{font:700 clamp(2.45rem,8vw,4rem)/.98 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.045em;color:#fff;margin:18px 0 12px;max-width:570px}
+header p{margin:0;color:#f8d8b8;font-size:1rem}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--green);background:#e8f1e9;border:1px solid #d7e5d9;border-radius:999px;padding:6px 11px;font-size:.72rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+.intro{font-size:1.12rem;line-height:1.65;margin:20px 2px 8px;max-width:650px}
+.mute{color:var(--muted);font-size:.91rem}
+.privacy{display:flex;gap:12px;align-items:flex-start;background:#fff8ed;border:1px solid #f1dfc7;border-radius:16px;padding:14px 16px;margin:18px 0 24px;color:#674b2d;font-size:.86rem}
+.privacy:before{content:'i';display:grid;place-items:center;flex:0 0 22px;height:22px;border-radius:50%;background:#f4dfc3;color:#70451c;font-weight:800}
+button{font:700 1rem 'Bricolage Grotesque',system-ui,sans-serif;min-height:52px;padding:13px 24px;border-radius:14px;border:1px solid var(--green);background:var(--green);color:#fff;cursor:pointer;transition:transform .16s ease,background .16s ease,box-shadow .16s ease;box-shadow:0 7px 16px rgba(18,75,50,.13)}
+button:hover{background:var(--green2);transform:translateY(-1px)}button:active{transform:translateY(0)}button:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+button.alt{background:transparent;color:var(--green);border-color:var(--line);box-shadow:none}button.alt:hover{background:var(--soft);border-color:#cbd9ce}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.row{display:flex;justify-content:space-between;gap:12px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.row button{min-width:124px}.row button:last-child{margin-left:auto}
+.progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 2px 10px}
+.progress-head .mute{font-size:.8rem;font-weight:650;letter-spacing:.04em;text-transform:uppercase}
+progress{display:block;width:100%;height:8px;border:0;border-radius:99px;overflow:hidden;background:#e4e9e3;margin-bottom:24px}
+progress::-webkit-progress-bar{background:#e4e9e3;border-radius:99px}progress::-webkit-progress-value{background:linear-gradient(90deg,var(--green),#62a879);border-radius:99px}progress::-moz-progress-bar{background:var(--green);border-radius:99px}
+h2{font:700 clamp(1.8rem,5vw,2.35rem)/1.12 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.025em;color:var(--green);margin:18px 2px 20px}
+fieldset{min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:18px;margin:0 0 14px;box-shadow:var(--shadow);animation:rise .28s ease both}
+legend,label.q{font:700 1rem/1.45 'Figtree',system-ui,sans-serif;display:block;width:100%;margin-bottom:12px;padding:0;color:var(--ink)}
+.opt{display:flex;gap:12px;align-items:center;background:#fbfcfa;border:1px solid var(--line);border-radius:13px;padding:13px 14px;margin:8px 0;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover{border-color:#a9c4ae;background:#f6faf6}.opt:has(:checked){border:1.5px solid var(--green);background:#edf5ee;padding:12.5px 13.5px;color:var(--green)}
+input[type=radio]{accent-color:var(--green);width:19px;height:19px;flex:0 0 auto}
+textarea,select{width:100%;font:inherit;font-size:1rem;padding:13px 14px;background:#fbfcfa;color:var(--ink);border:1px solid var(--line);border-radius:13px;outline:none;transition:border-color .15s,box-shadow .15s}
+textarea{resize:vertical;min-height:108px}textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(27,104,69,.1)}
+.rate{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.rate .opt{position:relative;flex-direction:column;justify-content:center;gap:5px;min-height:88px;margin:0;padding:10px 3px;text-align:center;font-size:.72rem;line-height:1.2;background:#f8faf7}
+.rate .opt b{font:700 1.35rem 'Bricolage Grotesque',system-ui,sans-serif;color:var(--green)}
+.rate input{position:absolute;opacity:0;width:1px;height:1px}
+.rate .opt:has(:checked){background:#fff1df;border:1.5px solid var(--orange);color:#55300d;padding:9.5px 2.5px}
+.rate .opt:has(:checked) b{color:#8a4a12}
+.rate .opt:last-child{grid-column:1/-1;min-height:46px;flex-direction:row;font-size:.86rem}
+.err{color:var(--danger);font-weight:650;font-size:.9rem;margin:12px 2px}
+dl{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}dt{font-weight:750;color:var(--green);margin-top:16px}dt:first-child{margin-top:0}dd{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}
+footer{margin:30px 4px 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem;display:flex;justify-content:space-between;gap:12px}
+@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){main{width:min(100% - 24px,760px);padding-top:14px}header{border-radius:22px;padding:24px 20px}header h1{font-size:2.65rem}.intro{font-size:1.02rem}fieldset{padding:15px;border-radius:16px}.rate{gap:5px}.rate .opt{min-height:82px;font-size:.66rem}.row{gap:8px}.row button{min-width:0;flex:1;padding:12px 15px}footer{flex-direction:column;gap:2px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400;650&display=swap"></head><body><main id="app" aria-live="polite"></main>
 <script>
 // Questionnaire is data: edit here. Types: rate, select, text, yes. "if" = [questionId, answer]
 const R=["Very poor","Poor","Fair","Good","Excellent"],NA="Not applicable";
@@ -49,7 +78,7 @@ const S=[
 {id:"deptx",q:"What should your department improve?",t:"text",if:["indept","Yes"]}]],
 ["Your recommendations",[
 {id:"well",q:"What went well?",t:"text"},{id:"change",q:"What should we start, stop or change?",t:"text"},{id:"else",q:"Anything else?",t:"text"}]]];
-const API_URL="https://script.google.com/macros/library/d/1ycXEhGwbGzcNeLVlBGxlG5QVquDGh-RTwBlojG35i7i5FCbzSc_m5b1u/3"; // paste the Apps Script web app URL here once the backend exists
+const API_URL=""; // paste the Apps Script web app URL here once the backend exists
 const app=document.getElementById("app"),A={};let step=-1,key=Math.random().toString(36).slice(2)+Date.now();
 const show=q=>!q.if||A[q.if[0]]===q.if[1];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -60,12 +89,13 @@ function field(q){
  if(q.t==="text")return `<fieldset><label class="q" for="${q.id}">${n}</label><textarea id="${q.id}" name="${q.id}" rows="3" maxlength="${q.max||2000}">${esc(v)}</textarea></fieldset>`;
  if(q.t==="select")return `<fieldset><label class="q" for="${q.id}">${n}</label><select id="${q.id}" name="${q.id}"><option value="">Choose (optional)</option>${q.o.map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("")}</select></fieldset>`;
  const o=q.o||[...R,NA];
- return `<fieldset><legend>${n}</legend>${o.map((x,i)=>`<label class="opt"><input type="radio" name="${q.id}" value="${x}" ${v===x?"checked":""}>${q.t==="rate"&&i<5?i+1+". ":""}${x}</label>`).join("")}</fieldset>`;
+ return `<fieldset><legend>${n}</legend><div class="${q.t}">${o.map((x,i)=>`<label class="opt"><input type="radio" name="${q.id}" value="${x}" ${v===x?"checked":""}>${q.t==="rate"&&i<5?"<b>"+(i+1)+"</b>":""}<span>${x}</span></label>`).join("")}</div></fieldset>`;
 }
 function render(msg=""){
- if(step<0)app.innerHTML=`${pulse}<h1>PENSA Trimester Pulse</h1><p><strong>Your voice. Your experience. Our growth.</strong></p><p>Tell PENSA UDS-Nyankpala how this trimester went. It takes about 5 to 8 minutes.</p><p class="mute">We don’t ask for your name, phone number or student ID. Written answers or small groups could still identify you, so leave out names and personal details.</p>${API_URL?"":'<p class="mute">Preview: nothing you enter is sent or saved.</p>'}<button type="button" data-go="next">Start</button>`;
- else if(step<S.length)app.innerHTML=`<p class="mute">Section ${step+1} of ${S.length}</p><progress max="${S.length}" value="${step+1}"></progress><h2 tabindex="-1">${S[step][0]}</h2>${S[step][1].filter(show).map(field).join("")}<p class="err" role="alert">${msg}</p>${btn("next","Continue")}`;
- else app.innerHTML=`<h2 tabindex="-1">Check your answers</h2><dl>${S.flatMap(s=>s[1]).filter(q=>show(q)&&A[q.id]).map(q=>`<dt>${q.q}</dt><dd>${esc(A[q.id])}</dd>`).join("")}</dl><p class="err" role="alert">${msg}</p>${btn("send","Submit feedback")}`;
+ const footer='<footer><span>PENSA UDS-Nyankpala Campus</span><span>Trimester Pulse · Your voice matters</span></footer>';
+ if(step<0)app.innerHTML=`<header><span class="eyebrow">PENSA UDS-NYANKPALA CAMPUS</span>${pulse}<h1>Trimester<br>Pulse.</h1><p><strong>Your voice. Your experience. Our growth.</strong></p></header><span class="kicker">Anonymous evaluation</span><p class="intro">Help us understand your experience and make the next trimester better for everyone.</p><p class="mute">This short evaluation takes about 5–8 minutes. Your honest feedback helps us celebrate what is working and improve what needs attention.</p><div class="privacy">We do not ask for your name, phone number or student ID. Please avoid including names or personal details in written answers, as comments and small groups can sometimes reveal identity.</div>${API_URL?"":'<p class="mute">Preview mode: your answers will not be sent or saved.</p>'}<button type="button" data-go="next">Begin evaluation <span aria-hidden="true">→</span></button>${footer}`;
+ else if(step<S.length)app.innerHTML=`<div class="progress-head"><span class="mute">Your evaluation</span><span class="mute">${String(step+1).padStart(2,'0')} / ${String(S.length).padStart(2,'0')}</span></div><progress max="${S.length}" value="${step+1}" aria-label="Evaluation progress"></progress><h2 tabindex="-1">${S[step][0]}</h2><p class="mute">Take your time. Your responses help us improve the fellowship experience.</p>${S[step][1].filter(show).map(field).join("")}<p class="err" role="alert">${msg}</p>${btn("next","Continue →")}${footer}`;
+ else app.innerHTML=`<span class="kicker">Almost there</span><h2 tabindex="-1">Review your answers</h2><p class="mute">Take a moment to check your responses before submitting your feedback.</p><dl>${S.flatMap(s=>s[1]).filter(q=>show(q)&&A[q.id]).map(q=>`<dt>${q.q}</dt><dd>${esc(A[q.id])}</dd>`).join("")}</dl><p class="err" role="alert">${msg}</p>${btn("send","Submit feedback →")}${footer}`;
 }
 app.addEventListener("input",e=>{const t=e.target;A[t.name]=t.value;if(t.name==="indept"){render();app.querySelector('[name=indept]:checked').focus()}});
 app.addEventListener("click",async e=>{
