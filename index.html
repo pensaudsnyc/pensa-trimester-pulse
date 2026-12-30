@@ -1,116 +1,1167 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PENSA Trimester Pulse</title>
-<meta name="claude:search" content="An anonymous trimester evaluation questionnaire for PENSA UDS-Nyankpala Campus. Members rate their experience section by section, review answers and submit. Preview version that does not send answers.">
-<style>
-:root{color-scheme:light;--bg:#f5f5ef;--surface:#fff;--ink:#17261d;--muted:#647268;--green:#124b32;--green2:#1b6845;--orange:#f29a43;--line:#e1e7df;--soft:#edf3ee;--danger:#a32a1d;--shadow:0 14px 40px rgba(18,50,31,.07)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#e7efe6 0,transparent 36%),var(--bg);color:var(--ink);font:16px/1.6 'Figtree',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-main{width:min(100% - 32px,760px);margin:0 auto;padding:28px 0 64px}
-.pulse{width:100%;height:48px;stroke:var(--orange);stroke-width:3;fill:none;display:block}
-header{position:relative;overflow:hidden;background:linear-gradient(135deg,#103d2a 0%,#17613e 100%);color:#fff;border-radius:28px;padding:30px clamp(22px,5vw,42px);margin:0 0 24px;box-shadow:0 18px 45px rgba(16,61,42,.18)}
-header:after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-95px;top:-115px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025);pointer-events:none}
-header .eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#f7bd83}
-header h1{font:700 clamp(2.45rem,8vw,4rem)/.98 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.045em;color:#fff;margin:18px 0 12px;max-width:570px}
-header p{margin:0;color:#f8d8b8;font-size:1rem}
-.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--green);background:#e8f1e9;border:1px solid #d7e5d9;border-radius:999px;padding:6px 11px;font-size:.72rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
-.intro{font-size:1.12rem;line-height:1.65;margin:20px 2px 8px;max-width:650px}
-.mute{color:var(--muted);font-size:.91rem}
-.privacy{display:flex;gap:12px;align-items:flex-start;background:#fff8ed;border:1px solid #f1dfc7;border-radius:16px;padding:14px 16px;margin:18px 0 24px;color:#674b2d;font-size:.86rem}
-.privacy:before{content:'i';display:grid;place-items:center;flex:0 0 22px;height:22px;border-radius:50%;background:#f4dfc3;color:#70451c;font-weight:800}
-button{font:700 1rem 'Bricolage Grotesque',system-ui,sans-serif;min-height:52px;padding:13px 24px;border-radius:14px;border:1px solid var(--green);background:var(--green);color:#fff;cursor:pointer;transition:transform .16s ease,background .16s ease,box-shadow .16s ease;box-shadow:0 7px 16px rgba(18,75,50,.13)}
-button:hover{background:var(--green2);transform:translateY(-1px)}button:active{transform:translateY(0)}button:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
-button.alt{background:transparent;color:var(--green);border-color:var(--line);box-shadow:none}button.alt:hover{background:var(--soft);border-color:#cbd9ce}
-:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-.row{display:flex;justify-content:space-between;gap:12px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
-.row button{min-width:124px}.row button:last-child{margin-left:auto}
-.progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 2px 10px}
-.progress-head .mute{font-size:.8rem;font-weight:650;letter-spacing:.04em;text-transform:uppercase}
-progress{display:block;width:100%;height:8px;border:0;border-radius:99px;overflow:hidden;background:#e4e9e3;margin-bottom:24px}
-progress::-webkit-progress-bar{background:#e4e9e3;border-radius:99px}progress::-webkit-progress-value{background:linear-gradient(90deg,var(--green),#62a879);border-radius:99px}progress::-moz-progress-bar{background:var(--green);border-radius:99px}
-h2{font:700 clamp(1.8rem,5vw,2.35rem)/1.12 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.025em;color:var(--green);margin:18px 2px 20px}
-fieldset{min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:18px;margin:0 0 14px;box-shadow:var(--shadow);animation:rise .28s ease both}
-legend,label.q{font:700 1rem/1.45 'Figtree',system-ui,sans-serif;display:block;width:100%;margin-bottom:12px;padding:0;color:var(--ink)}
-.opt{display:flex;gap:12px;align-items:center;background:#fbfcfa;border:1px solid var(--line);border-radius:13px;padding:13px 14px;margin:8px 0;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
-.opt:hover{border-color:#a9c4ae;background:#f6faf6}.opt:has(:checked){border:1.5px solid var(--green);background:#edf5ee;padding:12.5px 13.5px;color:var(--green)}
-input[type=radio]{accent-color:var(--green);width:19px;height:19px;flex:0 0 auto}
-textarea,select{width:100%;font:inherit;font-size:1rem;padding:13px 14px;background:#fbfcfa;color:var(--ink);border:1px solid var(--line);border-radius:13px;outline:none;transition:border-color .15s,box-shadow .15s}
-textarea{resize:vertical;min-height:108px}textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(27,104,69,.1)}
-.rate{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.rate .opt{position:relative;flex-direction:column;justify-content:center;gap:5px;min-height:88px;margin:0;padding:10px 3px;text-align:center;font-size:.72rem;line-height:1.2;background:#f8faf7}
-.rate .opt b{font:700 1.35rem 'Bricolage Grotesque',system-ui,sans-serif;color:var(--green)}
-.rate input{position:absolute;opacity:0;width:1px;height:1px}
-.rate .opt:has(:checked){background:#fff1df;border:1.5px solid var(--orange);color:#55300d;padding:9.5px 2.5px}
-.rate .opt:has(:checked) b{color:#8a4a12}
-.rate .opt:last-child{grid-column:1/-1;min-height:46px;flex-direction:row;font-size:.86rem}
-.err{color:var(--danger);font-weight:650;font-size:.9rem;margin:12px 2px}
-dl{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}dt{font-weight:750;color:var(--green);margin-top:16px}dt:first-child{margin-top:0}dd{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}
-footer{margin:30px 4px 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem;display:flex;justify-content:space-between;gap:12px}
-@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:520px){main{width:min(100% - 24px,760px);padding-top:14px}header{border-radius:22px;padding:24px 20px}header h1{font-size:2.65rem}.intro{font-size:1.02rem}fieldset{padding:15px;border-radius:16px}.rate{gap:5px}.rate .opt{min-height:82px;font-size:.66rem}.row{gap:8px}.row button{min-width:0;flex:1;padding:12px 15px}footer{flex-direction:column;gap:2px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-</style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400;650&display=swap"></head><body><main id="app" aria-live="polite"></main>
-<script>
-// Questionnaire is data: edit here. Types: rate, select, text, yes. "if" = [questionId, answer]
-const R=["Very poor","Poor","Fair","Good","Excellent"],NA="Not applicable";
-const P="Prefer not to say";
-const S=[
-["About you",[
-{id:"level",q:"Your level",t:"select",o:["100","200","300","400",P]},
-{id:"prog",q:"Your programme",t:"text",max:250}]],
-["Your trimester",[
-{id:"overall",q:"How was your PENSA experience this trimester?",t:"rate",req:1},
-{id:"memory",q:"What is your best memory from this trimester?",t:"text"},
-{id:"challenge",q:"What was your biggest challenge?",t:"text"}]],
-["Spiritual growth",[
-{id:"growth",q:"Support for your spiritual growth",t:"rate",req:1},
-{id:"bible",q:"Bible study",t:"rate"},{id:"prayer",q:"Prayer support",t:"rate"}]],
-["Fellowship and services",[
-{id:"sunday",q:"Sunday services",t:"rate"},{id:"worship",q:"Worship",t:"rate"},{id:"outreach",q:"Retreats and outreach",t:"rate"}]],
-["Leadership and communication",[
-{id:"comms",q:"Clear and timely communication",t:"rate"},{id:"welcome",q:"Feeling welcomed",t:"rate"},{id:"heard",q:"Concerns being heard",t:"rate"}]],
-["Your department",[
-{id:"indept",q:"Did you serve in a department?",t:"yes",o:["Yes","No","Not sure"]},
-{id:"coord",q:"How well was your department coordinated?",t:"rate",if:["indept","Yes"]},
-{id:"deptx",q:"What should your department improve?",t:"text",if:["indept","Yes"]}]],
-["Your recommendations",[
-{id:"well",q:"What went well?",t:"text"},{id:"change",q:"What should we start, stop or change?",t:"text"},{id:"else",q:"Anything else?",t:"text"}]]];
-const API_URL="https://script.google.com/macros/library/d/1ycXEhGwbGzcNeLVlBGxlG5QVquDGh-RTwBlojG35i7i5FCbzSc_m5b1u/3"; // paste the Apps Script web app URL here once the backend exists
-const app=document.getElementById("app"),A={};let step=-1,key=Math.random().toString(36).slice(2)+Date.now();
-const show=q=>!q.if||A[q.if[0]]===q.if[1];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
-const pulse='<svg class="pulse" viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30H95l12-16 14 36 16-46 14 34 9-8H300"/></svg>';
-const btn=(a,b)=>`<div class="row"><button type="button" class="alt" data-go="back">Back</button><button type="button" data-go="${a}">${b}</button></div>`;
-function field(q){
- const v=A[q.id]||"",n=q.q+(q.req?" (required)":"");
- if(q.t==="text")return `<fieldset><label class="q" for="${q.id}">${n}</label><textarea id="${q.id}" name="${q.id}" rows="3" maxlength="${q.max||2000}">${esc(v)}</textarea></fieldset>`;
- if(q.t==="select")return `<fieldset><label class="q" for="${q.id}">${n}</label><select id="${q.id}" name="${q.id}"><option value="">Choose (optional)</option>${q.o.map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("")}</select></fieldset>`;
- const o=q.o||[...R,NA];
- return `<fieldset><legend>${n}</legend><div class="${q.t}">${o.map((x,i)=>`<label class="opt"><input type="radio" name="${q.id}" value="${x}" ${v===x?"checked":""}>${q.t==="rate"&&i<5?"<b>"+(i+1)+"</b>":""}<span>${x}</span></label>`).join("")}</div></fieldset>`;
-}
-function render(msg=""){
- const footer='<footer><span>PENSA UDS-Nyankpala Campus</span><span>Trimester Pulse · Your voice matters</span></footer>';
- if(step<0)app.innerHTML=`<header><span class="eyebrow">PENSA UDS-NYANKPALA CAMPUS</span>${pulse}<h1>Trimester<br>Pulse.</h1><p><strong>Your voice. Your experience. Our growth.</strong></p></header><span class="kicker">Anonymous evaluation</span><p class="intro">Help us understand your experience and make the next trimester better for everyone.</p><p class="mute">This short evaluation takes about 5–8 minutes. Your honest feedback helps us celebrate what is working and improve what needs attention.</p><div class="privacy">We do not ask for your name, phone number or student ID. Please avoid including names or personal details in written answers, as comments and small groups can sometimes reveal identity.</div>${API_URL?"":'<p class="mute">Preview mode: your answers will not be sent or saved.</p>'}<button type="button" data-go="next">Begin evaluation <span aria-hidden="true">→</span></button>${footer}`;
- else if(step<S.length)app.innerHTML=`<div class="progress-head"><span class="mute">Your evaluation</span><span class="mute">${String(step+1).padStart(2,'0')} / ${String(S.length).padStart(2,'0')}</span></div><progress max="${S.length}" value="${step+1}" aria-label="Evaluation progress"></progress><h2 tabindex="-1">${S[step][0]}</h2><p class="mute">Take your time. Your responses help us improve the fellowship experience.</p>${S[step][1].filter(show).map(field).join("")}<p class="err" role="alert">${msg}</p>${btn("next","Continue →")}${footer}`;
- else app.innerHTML=`<span class="kicker">Almost there</span><h2 tabindex="-1">Review your answers</h2><p class="mute">Take a moment to check your responses before submitting your feedback.</p><dl>${S.flatMap(s=>s[1]).filter(q=>show(q)&&A[q.id]).map(q=>`<dt>${q.q}</dt><dd>${esc(A[q.id])}</dd>`).join("")}</dl><p class="err" role="alert">${msg}</p>${btn("send","Submit feedback →")}${footer}`;
-}
-app.addEventListener("input",e=>{const t=e.target;A[t.name]=t.value;if(t.name==="indept"){render();app.querySelector('[name=indept]:checked').focus()}});
-app.addEventListener("click",async e=>{
- const b=e.target.closest("[data-go]");if(!b)return;const g=b.dataset.go;
- if(g==="send"){
-  if(API_URL){b.disabled=true;try{
-   const answers=S.flatMap(s=>s[1]).filter(q=>show(q)&&A[q.id]).map(q=>({questionId:q.id,value:A[q.id]}));
-   const r=await(await fetch(API_URL,{method:"POST",body:JSON.stringify({campaignId:"tri-2026-1",questionnaireVersion:1,idempotencyKey:key,answers})})).json();
-   if(!r.ok)throw r.message;
-  }catch(x){return render(typeof x==="string"?x:"Could not reach the server.")}}
-  app.innerHTML=pulse+`<h2>${API_URL?"Feedback submitted. Thank you.":"End of preview"}</h2><p>${API_URL?"Your response was submitted anonymously.":"No answers were sent or saved."}</p>`;step=-1;for(const k in A)delete A[k];return;
- }
- if(g==="next"&&step>=0&&S[step][1].some(q=>q.req&&show(q)&&!A[q.id]))return render("Answer the required questions to continue.");
- step+=g==="back"?-1:1;render();scrollTo(0,0);app.querySelector("h2")?.focus();
-});
-addEventListener("beforeunload",e=>{if(Object.keys(A).length)e.preventDefault()});
-render();
-</script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PENSA Trimester Pulse</title>
+  <meta name="claude:search" content="An anonymous trimester evaluation questionnaire for PENSA UDS-Nyankpala Campus. Members rate their experience section by section, review answers and submit. Preview version that does not send answers.">
+  
+  <!-- Google Fonts: Bricolage Grotesque & Figtree -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <style>
+    /* =========================================
+       DESIGN TOKENS & THEME VARIABLES
+       ========================================= */
+    :root {
+      color-scheme: light;
+      --bg: #faf8f4;
+      --bg-subtle: #f2eee6;
+      --card: #ffffff;
+      --card-elevated: rgba(255, 255, 255, 0.88);
+      --ink: #132219;
+      --ink-secondary: #3f5246;
+      --mute: #64756a;
+      --forest: #0f3d28;
+      --forest-mid: #134e32;
+      --forest-light: #e6f0ea;
+      --on-forest: #ffffff;
+      --amber: #e9791f;
+      --amber-bright: #f59a45;
+      --amber-soft: #fff2e6;
+      --amber-ink: #241304;
+      --line: #e2dfd7;
+      --line-strong: #c9c4b8;
+      --err: #b42318;
+      --err-bg: #fef3f2;
+      --err-border: #fecdca;
+      --shadow-sm: 0 1px 2px rgba(15, 61, 40, 0.04), 0 4px 12px rgba(15, 61, 40, 0.03);
+      --shadow-md: 0 8px 28px rgba(15, 61, 40, 0.07), 0 1px 3px rgba(15, 61, 40, 0.04);
+      --shadow-hero: 0 20px 50px -12px rgba(15, 61, 40, 0.28);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0b1510;
+        --bg-subtle: #111f18;
+        --card: #14221b;
+        --card-elevated: rgba(20, 34, 27, 0.88);
+        --ink: #eef4ef;
+        --ink-secondary: #c5d4c9;
+        --mute: #8fa396;
+        --forest: #6fce9c;
+        --forest-mid: #5ab887;
+        --forest-light: rgba(111, 206, 156, 0.14);
+        --on-forest: #091c12;
+        --amber: #f59a45;
+        --amber-bright: #ffae5c;
+        --amber-soft: rgba(245, 154, 69, 0.16);
+        --amber-ink: #1e1104;
+        --line: #23372c;
+        --line-strong: #314b3c;
+        --err: #ff9d8f;
+        --err-bg: rgba(180, 35, 24, 0.18);
+        --err-border: rgba(255, 157, 143, 0.35);
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.24);
+        --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.34);
+        --shadow-hero: 0 24px 60px -12px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1510;
+      --bg-subtle: #111f18;
+      --card: #14221b;
+      --card-elevated: rgba(20, 34, 27, 0.88);
+      --ink: #eef4ef;
+      --ink-secondary: #c5d4c9;
+      --mute: #8fa396;
+      --forest: #6fce9c;
+      --forest-mid: #5ab887;
+      --forest-light: rgba(111, 206, 156, 0.14);
+      --on-forest: #091c12;
+      --amber: #f59a45;
+      --amber-bright: #ffae5c;
+      --amber-soft: rgba(245, 154, 69, 0.16);
+      --amber-ink: #1e1104;
+      --line: #23372c;
+      --line-strong: #314b3c;
+      --err: #ff9d8f;
+      --err-bg: rgba(180, 35, 24, 0.18);
+      --err-border: rgba(255, 157, 143, 0.35);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.24);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.34);
+      --shadow-hero: 0 24px 60px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Base Typography & Layout */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    /* Subtle editorial dot texture in background */
+    .bg-pattern {
+      background-image: radial-gradient(var(--line) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Hero Card Mesh Gradient */
+    .hero-card {
+      background:
+        radial-gradient(circle at 88% 12%, rgba(245, 154, 69, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 12% 95%, rgba(111, 206, 156, 0.18) 0%, transparent 50%),
+        linear-gradient(145deg, #0f3d28 0%, #134e32 58%, #0c3120 100%);
+      box-shadow: var(--shadow-hero);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated SVG Heartbeat / Pulse Line */
+    .pulse-svg {
+      width: 100%;
+      height: 56px;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .pulse-track {
+      stroke: rgba(255, 255, 255, 0.16);
+      stroke-width: 2.5;
+    }
+    .pulse-line {
+      stroke: #f59a45;
+      stroke-width: 3;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawPulse 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      filter: drop-shadow(0 0 8px rgba(245, 154, 69, 0.55));
+    }
+    .pulse-line-static {
+      stroke: var(--amber);
+      stroke-width: 3;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawPulseOnce 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes drawPulse {
+      0% { stroke-dashoffset: 420; opacity: 0.4; }
+      15% { opacity: 1; }
+      65% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: -420; opacity: 0.2; }
+    }
+    @keyframes drawPulseOnce {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Section Enter & Shake Animations */
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view {
+      animation: slideFadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shakeX 0.38s ease-in-out;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.75); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Card Surface */
+    .surface-card {
+      background-color: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .surface-card:focus-within {
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Glass Sticky Bar */
+    .glass-bar {
+      background-color: var(--card-elevated);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Custom 1–5 Rating Scale */
+    .rate-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .rate-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 12px 4px;
+      border-radius: 14px;
+      background-color: var(--bg);
+      border: 1.5px solid var(--line);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      text-align: center;
+      user-select: none;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      min-height: 68px;
+    }
+    .rate-tile:hover {
+      border-color: var(--amber-bright);
+      background-color: var(--amber-soft);
+      transform: translateY(-1px);
+    }
+    .rate-tile input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+    .rate-tile .rate-num {
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      transition: color 0.18s ease;
+    }
+    .rate-tile .rate-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+    }
+    .rate-tile:has(:checked) {
+      background: linear-gradient(135deg, #f59a45 0%, #e9791f 100%);
+      border-color: #e9791f;
+      color: var(--amber-ink);
+      box-shadow: 0 6px 16px -4px rgba(233, 121, 31, 0.5);
+      transform: translateY(-2px);
+    }
+    .rate-tile:has(:checked) .rate-num {
+      color: var(--amber-ink);
+    }
+    .rate-tile:has(:focus-visible) {
+      outline: 3px solid var(--forest);
+      outline-offset: 2px;
+    }
+
+    /* Full-width Not Applicable Secondary Pill */
+    .rate-na {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      margin-top: 2px;
+    }
+    .rate-na .rate-label {
+      font-size: 0.85rem;
+    }
+    .rate-na:has(:checked) {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--on-forest);
+      box-shadow: 0 4px 12px -2px rgba(15, 61, 40, 0.25);
+      transform: translateY(0);
+    }
+
+    /* Yes / No / Not sure Radio Pills */
+    .yes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 420px) {
+      .yes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .yes-tile {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background-color: var(--bg);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.18s ease;
+    }
+    .yes-tile:hover {
+      border-color: var(--forest);
+      background-color: var(--forest-light);
+    }
+    .yes-tile input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .radio-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      border: 2px solid var(--line-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+      background-color: var(--card);
+    }
+    .radio-dot::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background-color: var(--on-forest);
+      transform: scale(0);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .yes-tile:has(:checked) {
+      border-color: var(--forest);
+      background-color: var(--forest-light);
+      color: var(--ink);
+    }
+    .yes-tile:has(:checked) .radio-dot {
+      border-color: var(--forest);
+      background-color: var(--forest);
+    }
+    .yes-tile:has(:checked) .radio-dot::after {
+      transform: scale(1);
+    }
+    .yes-tile:has(:focus-visible) {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    /* Form Controls */
+    .form-control {
+      width: 100%;
+      font: inherit;
+      font-size: 0.975rem;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background-color: var(--bg);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      transition: all 0.18s ease;
+    }
+    .form-control::placeholder {
+      color: var(--mute);
+      opacity: 0.85;
+    }
+    .form-control:hover {
+      border-color: var(--line-strong);
+    }
+    .form-control:focus {
+      outline: none;
+      background-color: var(--card);
+      border-color: var(--forest);
+      box-shadow: 0 0 0 4px var(--forest-light);
+    }
+
+    select.form-control {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2364756a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 44px;
+      cursor: pointer;
+    }
+
+    /* Tactile Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #f59a45 0%, #e9791f 100%);
+      color: #1f1103;
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      font-weight: 700;
+      border: none;
+      border-radius: 9999px;
+      padding: 14px 28px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px -6px rgba(233, 121, 31, 0.55);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      box-shadow: 0 12px 24px -6px rgba(233, 121, 31, 0.65);
+      filter: brightness(1.03);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0.5px) scale(0.985);
+    }
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-forest {
+      background-color: var(--forest);
+      color: var(--on-forest);
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      font-weight: 700;
+      border: none;
+      border-radius: 9999px;
+      padding: 14px 26px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px -4px rgba(15, 61, 40, 0.25);
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+    .btn-forest:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      opacity: 0.94;
+    }
+    .btn-forest:active:not(:disabled) {
+      transform: translateY(0.5px) scale(0.985);
+    }
+    .btn-forest:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background-color: var(--card);
+      color: var(--ink-secondary);
+      border: 1.5px solid var(--line);
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      font-weight: 600;
+      border-radius: 9999px;
+      padding: 13px 22px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .btn-ghost:hover {
+      border-color: var(--line-strong);
+      background-color: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    .err-banner {
+      background-color: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-pattern">
+
+  <!-- Global Top Navigation Bar -->
+  <nav class="sticky top-0 z-40 glass-bar">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <button type="button" id="brandHome" class="flex items-center gap-2.5 text-left group focus-visible:outline-offset-4 rounded-lg">
+        <span class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, #0f3d28, #134e32);">
+          <svg class="w-5 h-5 text-[#f59a45]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12h4l2.5-6 4 12 2.5-8 2 2h5"/>
+          </svg>
+        </span>
+        <span class="font-display font-bold text-sm sm:text-base tracking-tight leading-none" style="color: var(--ink);">
+          PENSA Pulse
+        </span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <span id="navPreviewBadge" class="hidden text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background-color: var(--amber-soft); color: var(--amber); border: 1px solid rgba(233, 121, 31, 0.25);">
+          Preview
+        </span>
+        <button
+          type="button"
+          id="themeToggle"
+          aria-label="Toggle dark and light mode"
+          title="Toggle theme"
+          class="w-9 h-9 rounded-full flex items-center justify-center border transition-all cursor-pointer"
+          style="background-color: var(--card); border-color: var(--line); color: var(--ink-secondary);"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="w-4 h-4 hidden dark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41"/>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="w-4 h-4 light-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sticky Progress Strip (visible during survey steps) -->
+    <div id="stickyProgress" class="hidden border-t" style="border-color: var(--line); background-color: var(--card-elevated);">
+      <div class="max-w-2xl mx-auto px-4 sm:px-6 py-2.5">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span id="stickySectionTitle" class="text-xs font-bold truncate" style="color: var(--ink);"></span>
+          <span id="stickyStepLabel" class="text-xs font-semibold shrink-0 tabular-nums" style="color: var(--mute);"></span>
+        </div>
+        <!-- Segmented smooth progress bar -->
+        <div class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--bg-subtle);" role="progressbar" aria-valuemin="0" aria-valuemax="7" id="progressTrack">
+          <div id="progressFill" class="h-full rounded-full transition-all duration-500 ease-out" style="width: 0%; background: linear-gradient(90deg, #134e32, #e9791f);"></div>
+        </div>
+        <!-- Step dot indicators -->
+        <div id="stepDots" class="flex items-center justify-between mt-2 px-0.5" aria-hidden="true"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main id="app" class="flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-6 sm:py-10" aria-live="polite"></main>
+
+  <!-- Subtle Footer -->
+  <footer class="w-full max-w-2xl mx-auto px-4 sm:px-6 pb-8 pt-2 text-center">
+    <p class="text-xs" style="color: var(--mute);">
+      PENSA UDS-Nyankpala Campus &middot; Anonymous Trimester Evaluation
+    </p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // QUESTIONNAIRE DATA (preserved exactly from original)
+    // Types: rate, select, text, yes. "if" = [questionId, answer]
+    // =========================================================================
+    const R = ["Very poor", "Poor", "Fair", "Good", "Excellent"];
+    const NA = "Not applicable";
+    const P = "Prefer not to say";
+
+    const S = [
+      ["About you", [
+        { id: "level", q: "Your level", t: "select", o: ["100", "200", "300", "400", P] },
+        { id: "prog", q: "Your programme", t: "text", max: 250 }
+      ]],
+      ["Your trimester", [
+        { id: "overall", q: "How was your PENSA experience this trimester?", t: "rate", req: 1 },
+        { id: "memory", q: "What is your best memory from this trimester?", t: "text" },
+        { id: "challenge", q: "What was your biggest challenge?", t: "text" }
+      ]],
+      ["Spiritual growth", [
+        { id: "growth", q: "Support for your spiritual growth", t: "rate", req: 1 },
+        { id: "bible", q: "Bible study", t: "rate" },
+        { id: "prayer", q: "Prayer support", t: "rate" }
+      ]],
+      ["Fellowship and services", [
+        { id: "sunday", q: "Sunday services", t: "rate" },
+        { id: "worship", q: "Worship", t: "rate" },
+        { id: "outreach", q: "Retreats and outreach", t: "rate" }
+      ]],
+      ["Leadership and communication", [
+        { id: "comms", q: "Clear and timely communication", t: "rate" },
+        { id: "welcome", q: "Feeling welcomed", t: "rate" },
+        { id: "heard", q: "Concerns being heard", t: "rate" }
+      ]],
+      ["Your department", [
+        { id: "indept", q: "Did you serve in a department?", t: "yes", o: ["Yes", "No", "Not sure"] },
+        { id: "coord", q: "How well was your department coordinated?", t: "rate", if: ["indept", "Yes"] },
+        { id: "deptx", q: "What should your department improve?", t: "text", if: ["indept", "Yes"] }
+      ]],
+      ["Your recommendations", [
+        { id: "well", q: "What went well?", t: "text" },
+        { id: "change", q: "What should we start, stop or change?", t: "text" },
+        { id: "else", q: "Anything else?", t: "text" }
+      ]]
+    ];
+
+    const API_URL = "https://script.google.com/macros/s/AKfycbxov0MDpGVlSOjX6zhLSJFsykAtsltPiOPpVNsUxlPqPzDHojc5DMu0yD3yFSqb7TsO/exec"; // paste the Apps Script web app URL here once the backend exists
+
+    // =========================================================================
+    // STATE & HELPERS
+    // =========================================================================
+    const app = document.getElementById("app");
+    const stickyProgress = document.getElementById("stickyProgress");
+    const stickySectionTitle = document.getElementById("stickySectionTitle");
+    const stickyStepLabel = document.getElementById("stickyStepLabel");
+    const progressTrack = document.getElementById("progressTrack");
+    const progressFill = document.getElementById("progressFill");
+    const stepDots = document.getElementById("stepDots");
+    const navPreviewBadge = document.getElementById("navPreviewBadge");
+    const themeToggle = document.getElementById("themeToggle");
+    const brandHome = document.getElementById("brandHome");
+
+    const A = {};
+    let step = -1; // -1 = welcome, 0..S.length-1 = sections, S.length = review
+    let isComplete = false;
+    let key = Math.random().toString(36).slice(2) + Date.now();
+
+    if (!API_URL) {
+      navPreviewBadge.classList.remove("hidden");
+    }
+
+    const show = q => !q.if || A[q.if[0]] === q.if[1];
+    const esc = s => String(s).replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";");
+
+    const heroPulseSVG = `
+      <svg class="pulse-svg" viewBox="0 0 360 56" preserveAspectRatio="none" aria-hidden="true">
+        <path class="pulse-track" d="M0 30H115l14-18 16 40 19-48 16 36 11-10H360"/>
+        <path class="pulse-line" d="M0 30H115l14-18 16 40 19-48 16 36 11-10H360"/>
+      </svg>
+    `;
+
+    const donePulseSVG = `
+      <svg class="pulse-svg" viewBox="0 0 360 56" preserveAspectRatio="none" aria-hidden="true">
+        <path class="pulse-line-static" d="M0 30H115l14-18 16 40 19-48 16 36 11-10H360"/>
+      </svg>
+    `;
+
+    // =========================================================================
+    // THEME TOGGLE (Light / Dark)
+    // =========================================================================
+    function updateThemeIcons(theme) {
+      const darkIcon = themeToggle.querySelector(".dark-icon");
+      const lightIcon = themeToggle.querySelector(".light-icon");
+      if (theme === "dark") {
+        darkIcon.classList.remove("hidden");
+        lightIcon.classList.add("hidden");
+      } else {
+        darkIcon.classList.add("hidden");
+        lightIcon.classList.remove("hidden");
+      }
+    }
+
+    function getActiveTheme() {
+      const saved = document.documentElement.getAttribute("data-theme");
+      if (saved) return saved;
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+
+    // Initialize theme icons
+    updateThemeIcons(getActiveTheme());
+
+    themeToggle.addEventListener("click", () => {
+      const next = getActiveTheme() === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("pensa-theme", next); } catch (_) {}
+      updateThemeIcons(next);
+    });
+
+    // Load saved theme preference if available
+    try {
+      const stored = localStorage.getItem("pensa-theme");
+      if (stored === "dark" || stored === "light") {
+        document.documentElement.setAttribute("data-theme", stored);
+        updateThemeIcons(stored);
+      }
+    } catch (_) {}
+
+    // =========================================================================
+    // UPDATE STICKY HEADER PROGRESS
+    // =========================================================================
+    function updateStickyBar() {
+      if (isComplete || step < 0 || step >= S.length) {
+        stickyProgress.classList.add("hidden");
+        return;
+      }
+      stickyProgress.classList.remove("hidden");
+      stickySectionTitle.textContent = S[step][0];
+      stickyStepLabel.textContent = `Section ${step + 1} of ${S.length}`;
+      const pct = ((step + 1) / S.length) * 100;
+      progressFill.style.width = `${pct}%`;
+      progressTrack.setAttribute("aria-valuenow", String(step + 1));
+
+      stepDots.innerHTML = S.map((_, i) => {
+        const done = i < step;
+        const active = i === step;
+        const sizeClass = active ? "w-4 h-1.5" : "w-1.5 h-1.5";
+        const colorStyle = active
+          ? "background-color: var(--amber);"
+          : done
+            ? "background-color: var(--forest);"
+            : "background-color: var(--line-strong);";
+        return `<span class="rounded-full transition-all duration-300 ${sizeClass}" style="${colorStyle}"></span>`;
+      }).join("");
+    }
+
+    // =========================================================================
+    // RENDER INDIVIDUAL FORM FIELDS
+    // =========================================================================
+    function field(q, idx) {
+      const v = A[q.id] || "";
+      const reqBadge = q.req
+        ? `<span class="inline-flex items-center text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full shrink-0" style="background-color: var(--amber-soft); color: var(--amber); border: 1px solid rgba(233, 121, 31, 0.25);">Required</span>`
+        : "";
+
+      if (q.t === "text") {
+        const maxLen = q.max || 2000;
+        const placeholder = q.id === "prog" ? "e.g., BSc Computer Science" : "Share your thoughts here (optional)...";
+        return `
+          <fieldset class="surface-card rounded-2xl p-5 sm:p-6 mb-4">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <label class="font-display font-bold text-base sm:text-lg leading-snug block" for="${q.id}" style="color: var(--ink);">${q.q}</label>
+              ${reqBadge}
+            </div>
+            <textarea
+              id="${q.id}"
+              name="${q.id}"
+              rows="${q.id === 'prog' ? 1 : 3}"
+              maxlength="${maxLen}"
+              placeholder="${placeholder}"
+              class="form-control resize-y"
+            >${esc(v)}</textarea>
+            <div class="flex justify-end mt-1.5">
+              <span class="text-[11px] font-medium tabular-nums char-count" data-for="${q.id}" style="color: var(--mute);">${v.length} / ${maxLen}</span>
+            </div>
+          </fieldset>
+        `;
+      }
+
+      if (q.t === "select") {
+        return `
+          <fieldset class="surface-card rounded-2xl p-5 sm:p-6 mb-4">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <label class="font-display font-bold text-base sm:text-lg leading-snug block" for="${q.id}" style="color: var(--ink);">${q.q}</label>
+              ${reqBadge}
+            </div>
+            <select id="${q.id}" name="${q.id}" class="form-control">
+              <option value="">Choose an option (optional)</option>
+              ${q.o.map(o => `<option value="${esc(o)}" ${o === v ? "selected" : ""}>${esc(o)}</option>`).join("")}
+            </select>
+          </fieldset>
+        `;
+      }
+
+      if (q.t === "rate") {
+        const o = q.o || [...R, NA];
+        return `
+          <fieldset class="surface-card rounded-2xl p-5 sm:p-6 mb-4">
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <legend class="font-display font-bold text-base sm:text-lg leading-snug p-0" style="color: var(--ink);">${q.q}</legend>
+              ${reqBadge}
+            </div>
+            <div class="rate-grid">
+              ${o.map((x, i) => {
+                const isNA = i === 5;
+                return `
+                  <label class="rate-tile ${isNA ? "rate-na" : ""}">
+                    <input type="radio" name="${q.id}" value="${esc(x)}" ${v === x ? "checked" : ""}>
+                    ${!isNA ? `<span class="rate-num">${i + 1}</span>` : ""}
+                    <span class="rate-label">${esc(x)}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          </fieldset>
+        `;
+      }
+
+      // q.t === "yes"
+      const o = q.o || ["Yes", "No", "Not sure"];
+      return `
+        <fieldset class="surface-card rounded-2xl p-5 sm:p-6 mb-4">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <legend class="font-display font-bold text-base sm:text-lg leading-snug p-0" style="color: var(--ink);">${q.q}</legend>
+            ${reqBadge}
+          </div>
+          <div class="yes-grid">
+            ${o.map(x => `
+              <label class="yes-tile">
+                <input type="radio" name="${q.id}" value="${esc(x)}" ${v === x ? "checked" : ""}>
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span>${esc(x)}</span>
+              </label>
+            `).join("")}
+          </div>
+        </fieldset>
+      `;
+    }
+
+    // =========================================================================
+    // ERROR BANNER COMPONENT
+    // =========================================================================
+    function errorBanner(msg) {
+      if (!msg) return "";
+      return `
+        <div role="alert" class="err-banner animate-shake rounded-2xl px-4 py-3 mb-4 flex items-center gap-3 text-sm font-semibold">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span>${esc(msg)}</span>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // MAIN RENDER FUNCTION
+    // =========================================================================
+    function render(msg = "") {
+      updateStickyBar();
+
+      // COMPLETION SCREEN
+      if (isComplete) {
+        app.innerHTML = `
+          <div class="animate-view surface-card rounded-3xl p-8 sm:p-10 text-center max-w-lg mx-auto mt-4">
+            <div class="w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center animate-pop" style="background-color: var(--forest-light); color: var(--forest);">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <div class="max-w-xs mx-auto mb-4">${donePulseSVG}</div>
+            <h2 tabindex="-1" class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight mb-3" style="color: var(--ink);">
+              ${API_URL ? "Feedback submitted. Thank you!" : "End of preview"}
+            </h2>
+            <p class="text-sm sm:text-base mb-8 max-w-sm mx-auto" style="color: var(--mute);">
+              ${API_URL
+                ? "Your response was submitted anonymously. Thank you for helping shape our fellowship at PENSA UDS-Nyankpala."
+                : "No answers were sent or saved in preview mode. When connected to the live Apps Script endpoint, responses submit anonymously."}
+            </p>
+            <button type="button" data-go="restart" class="btn-primary w-full sm:w-auto px-8">
+              ${API_URL ? "Back to Start" : "Take Again"}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // WELCOME / HERO SCREEN
+      if (step < 0) {
+        app.innerHTML = `
+          <div class="animate-view space-y-5">
+            <!-- Hero Card -->
+            <header class="hero-card rounded-[28px] p-7 sm:p-10 text-white">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide mb-5" style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(8px);">
+                <span class="w-2 h-2 rounded-full bg-[#f59a45]"></span>
+                PENSA UDS-Nyankpala Campus
+              </div>
+
+              <div class="mb-4">${heroPulseSVG}</div>
+
+              <h1 class="font-display font-extrabold tracking-tight leading-[1.03] mb-4" style="font-size: clamp(2.5rem, 9vw, 3.6rem);">
+                PENSA Trimester Pulse
+              </h1>
+
+              <p class="text-base sm:text-lg font-medium" style="color: #ffd7b0;">
+                Your voice. Your experience. Our growth.
+              </p>
+            </header>
+
+            <!-- Metadata Pills -->
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+              <div class="surface-card rounded-2xl p-3.5 text-center">
+                <div class="font-display font-bold text-sm sm:text-base" style="color: var(--ink);">~5–8 mins</div>
+                <div class="text-[11px] font-medium mt-0.5" style="color: var(--mute);">Quick check</div>
+              </div>
+              <div class="surface-card rounded-2xl p-3.5 text-center">
+                <div class="font-display font-bold text-sm sm:text-base" style="color: var(--forest);">Anonymous</div>
+                <div class="text-[11px] font-medium mt-0.5" style="color: var(--mute);">100% private</div>
+              </div>
+              <div class="surface-card rounded-2xl p-3.5 text-center">
+                <div class="font-display font-bold text-sm sm:text-base" style="color: var(--ink);">7 Sections</div>
+                <div class="text-[11px] font-medium mt-0.5" style="color: var(--mute);">Simple steps</div>
+              </div>
+            </div>
+
+            <!-- Intro & Privacy Notice Card -->
+            <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-3">
+              <p class="text-sm sm:text-base font-medium" style="color: var(--ink-secondary);">
+                Tell PENSA UDS-Nyankpala how this trimester went. Your honest reflections help strengthen fellowship, worship, leadership, and departmental ministry.
+              </p>
+              <div class="flex items-start gap-3 rounded-xl p-3.5 text-xs sm:text-sm" style="background-color: var(--bg-subtle); color: var(--mute);">
+                <svg class="w-4 h-4 shrink-0 mt-0.5" style="color: var(--forest);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <p class="m-0">
+                  We don’t ask for your name, phone number or student ID. Written answers or small groups could still identify you, so please leave out names and personal details.
+                </p>
+              </div>
+              ${API_URL ? "" : `
+                <div class="flex items-center gap-2 text-xs font-semibold pt-1" style="color: var(--amber);">
+                  <span class="w-2 h-2 rounded-full" style="background-color: var(--amber);"></span>
+                  Preview mode: nothing you enter is sent or saved.
+                </div>
+              `}
+            </div>
+
+            <!-- Primary CTA -->
+            <button type="button" data-go="next" class="btn-primary w-full text-base sm:text-lg py-4">
+              Start Pulse Check
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // SECTION STEPS (0 .. S.length - 1)
+      if (step < S.length) {
+        const [title, questions] = S[step];
+        app.innerHTML = `
+          <div class="animate-view">
+            <div class="mb-5">
+              <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--amber);">Section ${step + 1} of ${S.length}</span>
+              <h2 tabindex="-1" class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight mt-1 outline-none" style="color: var(--ink);">${title}</h2>
+            </div>
+
+            ${errorBanner(msg)}
+
+            <div>
+              ${questions.filter(show).map(field).join("")}
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-4 mt-2 border-t" style="border-color: var(--line);">
+              <button type="button" class="btn-ghost" data-go="back">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6"/>
+                </svg>
+                Back
+              </button>
+              <button type="button" class="btn-primary" data-go="next">
+                ${step === S.length - 1 ? "Review answers" : "Continue"}
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="m12 5 7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // REVIEW SCREEN (step === S.length)
+      const sectionsHTML = S.map(([title, qs], sIdx) => {
+        const answered = qs.filter(q => show(q) && A[q.id]);
+        if (!answered.length) {
+          return `
+            <section class="surface-card rounded-2xl p-5 mb-4">
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="font-display font-bold text-base" style="color: var(--ink);">${title}</h3>
+                <button type="button" data-jump="${sIdx}" class="text-xs font-bold px-3 py-1.5 rounded-full cursor-pointer transition-colors" style="background-color: var(--forest-light); color: var(--forest);">
+                  Add
+                </button>
+              </div>
+              <p class="text-xs mt-2 italic" style="color: var(--mute);">No answers entered in this section.</p>
+            </section>
+          `;
+        }
+        return `
+          <section class="surface-card rounded-2xl p-5 sm:p-6 mb-4">
+            <div class="flex items-center justify-between gap-3 pb-3 mb-3 border-b" style="border-color: var(--line);">
+              <h3 class="font-display font-bold text-base sm:text-lg" style="color: var(--ink);">${title}</h3>
+              <button type="button" data-jump="${sIdx}" class="text-xs font-bold px-3 py-1.5 rounded-full cursor-pointer transition-colors" style="background-color: var(--forest-light); color: var(--forest);">
+                Edit
+              </button>
+            </div>
+            <dl class="space-y-3 m-0">
+              ${answered.map(q => `
+                <div>
+                  <dt class="text-xs font-semibold" style="color: var(--mute);">${q.q}</dt>
+                  <dd class="text-sm sm:text-base font-medium mt-0.5 m-0 whitespace-pre-wrap break-words" style="color: var(--ink);">${esc(A[q.id])}</dd>
+                </div>
+              `).join("")}
+            </dl>
+          </section>
+        `;
+      }).join("");
+
+      app.innerHTML = `
+        <div class="animate-view">
+          <div class="mb-5">
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--amber);">Final Step</span>
+            <h2 tabindex="-1" class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight mt-1 outline-none" style="color: var(--ink);">Check your answers</h2>
+            <p class="text-sm mt-1" style="color: var(--mute);">Review your responses below or tap Edit to make quick changes before submitting.</p>
+          </div>
+
+          ${errorBanner(msg)}
+
+          <div>${sectionsHTML}</div>
+
+          <div class="flex items-center justify-between gap-3 pt-4 mt-2 border-t" style="border-color: var(--line);">
+            <button type="button" class="btn-ghost" data-go="back">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6"/>
+              </svg>
+              Back
+            </button>
+            <button type="button" class="btn-forest" data-go="send">
+              ${API_URL ? "Submit feedback" : "Finish preview"}
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // EVENT HANDLERS
+    // =========================================================================
+    brandHome.addEventListener("click", () => {
+      if (isComplete) {
+        isComplete = false;
+        step = -1;
+        render();
+        window.scrollTo(0, 0);
+      } else if (step >= 0) {
+        step = -1;
+        render();
+        window.scrollTo(0, 0);
+      }
+    });
+
+    app.addEventListener("input", e => {
+      const t = e.target;
+      if (!t.name) return;
+      A[t.name] = t.value;
+
+      // Live character counter update for textareas
+      if (t.tagName === "TEXTAREA") {
+        const counter = app.querySelector(`.char-count[data-for="${t.id}"]`);
+        if (counter) {
+          const maxLen = t.getAttribute("maxlength") || 2000;
+          counter.textContent = `${t.value.length} / ${maxLen}`;
+        }
+      }
+
+      // Conditional question toggle for "indept"
+      if (t.name === "indept") {
+        render();
+        app.querySelector('[name="indept"]:checked')?.focus();
+      }
+    });
+
+    app.addEventListener("click", async e => {
+      // Jump to section from Review screen
+      const jumpBtn = e.target.closest("[data-jump]");
+      if (jumpBtn) {
+        step = parseInt(jumpBtn.dataset.jump, 10);
+        render();
+        window.scrollTo(0, 0);
+        app.querySelector("h2")?.focus();
+        return;
+      }
+
+      const b = e.target.closest("[data-go]");
+      if (!b) return;
+      const g = b.dataset.go;
+
+      if (g === "restart") {
+        isComplete = false;
+        step = -1;
+        render();
+        window.scrollTo(0, 0);
+        return;
+      }
+
+      if (g === "send") {
+        if (API_URL) {
+          b.disabled = true;
+          b.textContent = "Submitting…";
+          try {
+            const answers = S.flatMap(s => s[1])
+              .filter(q => show(q) && A[q.id])
+              .map(q => ({ questionId: q.id, value: A[q.id] }));
+            const r = await (await fetch(API_URL, {
+              method: "POST",
+              body: JSON.stringify({
+                campaignId: "tri-2026-1",
+                questionnaireVersion: 1,
+                idempotencyKey: key,
+                answers
+              })
+            })).json();
+            if (!r.ok) throw r.message;
+          } catch (x) {
+            return render(typeof x === "string" ? x : "Could not reach the server. Please try again.");
+          }
+        }
+        // Clear answers and show completion state
+        for (const k in A) delete A[k];
+        key = Math.random().toString(36).slice(2) + Date.now();
+        isComplete = true;
+        render();
+        window.scrollTo(0, 0);
+        app.querySelector("h2")?.focus();
+        return;
+      }
+
+      if (g === "next" && step >= 0 && step < S.length) {
+        const missing = S[step][1].some(q => q.req && show(q) && !A[q.id]);
+        if (missing) {
+          render("Please answer the required questions above to continue.");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+      }
+
+      step += g === "back" ? -1 : 1;
+      render();
+      window.scrollTo(0, 0);
+      app.querySelector("h2")?.focus();
+    });
+
+    window.addEventListener("beforeunload", e => {
+      if (Object.keys(A).length) e.preventDefault();
+    });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
